@@ -1,0 +1,15 @@
+[package]
+name = "colorpalettecreator-site"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "package-site"
+path = "tools/package.rs"
+
+[[bin]]
+name = "preview"
+path = "tools/preview.rs"
+
+[dependencies]
+tiny_http = "0.12"

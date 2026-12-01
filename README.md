@@ -22,12 +22,12 @@ A responsive, browser-based color workspace. The Vercel app replaces the origina
 Requires Node.js 22 or newer. No runtime dependencies or API keys.
 
 ```sh
-npm run dev
+cargo run --locked --bin preview
 npm test
-npm run build
+cargo run --locked --bin package-site
 ```
 
-Open http://127.0.0.1:4173. Vercel runs `npm run build` and serves `dist/`.
+Open http://127.0.0.1:4173. Vercel builds the static assets with Rust and serves `dist/`.
 
 Saved palettes belong to the current browser and device. Export them for a portable backup. Image extraction chooses frequent quantized RGB colors, and similar-color search ranks RGB distance. Contrast checking applies WCAG luminance ratios.
 
