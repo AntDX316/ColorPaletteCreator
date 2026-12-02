@@ -23,7 +23,7 @@ Requires Node.js 22 or newer. No runtime dependencies or API keys.
 
 ```sh
 cargo run --locked --bin preview
-npm test
+cargo test --locked --test color
 cargo run --locked --bin package-site
 ```
 

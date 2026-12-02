@@ -13,3 +13,6 @@ path = "tools/preview.rs"
 
 [dependencies]
 tiny_http = "0.12"
+
+[dev-dependencies]
+boa_engine = { version = "0.22", default-features = false }
