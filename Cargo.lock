@@ -240,7 +240,7 @@ checksum = "6e4de3bc4ea267985becf712dc6d9eed8b04c953b3fcfb339ebc87acd9804901"
 
 [[package]]
 name = "colorpalettecreator-site"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "boa_engine",
  "tiny_http",

@@ -6,3 +6,121 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 footer .creator-credit{font-size:12px;letter-spacing:0;text-transform:none}footer .creator-credit a{color:inherit;text-underline-offset:3px}
+
+/* Contrast tools */
+.contrast-strip {
+  display:flex; gap:12px; align-items:center; border-top:1px solid var(--line);
+  margin:0 20px; padding:14px 0; font-size:12px;
+}
+.contrast-strip strong, .pair strong {display:block; font-size:14px}
+.contrast-strip div span, .pair small {display:block; font-size:11px; margin-top:3px; color:#58604f}
+.pass-count {margin-left:auto; color:#58604f}
+.pair-sample {
+  display:grid; place-items:center; flex:none; width:44px; height:44px;
+  border-radius:6px; border:1px solid #0001; font:24px Georgia,serif;
+}
+.checker {scroll-margin-top:12px}
+.checker .tool-inputs {gap:12px 24px}
+.checker .actions {margin-left:auto}
+.checker .section-head {margin:26px 0 12px}
+.checker .section-head span {color:#626b59}
+.checker .color-text {font-size:16px; width:119px}
+.checker .tool-inputs label {font-size:13px}
+.checker .btn, #compare-pairs {min-height:42px; font-size:13px}
+.check-summary {display:grid; grid-template-columns:1.4fr minmax(285px,1fr); gap:24px; align-items:center}
+.contrast-preview {padding:26px}
+.contrast-preview h2 {font-size:clamp(24px,2vw,34px); line-height:1.25}
+.contrast-preview p {margin-bottom:0; font-size:16px; line-height:1.55}
+.contrast-result {display:block; margin:0; font-variant-numeric:tabular-nums}
+.contrast-result strong {font:700 32px Manrope,sans-serif; letter-spacing:-1px}
+.contrast-result table {border-spacing:0; width:100%; text-align:left; font-size:12px; color:#555d4d}
+.contrast-result th, .contrast-result td {padding:9px 0}
+.contrast-result td {white-space:nowrap}
+.contrast-result tbody :is(th,td) {border-top:1px solid var(--line)}
+.pill {display:inline-block; padding:4px 7px; color:#254e24; font-weight:700}
+.pill.fail {background:#fbe5db; color:#8c3520}
+.pair-grid {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+.pair {
+  display:flex; align-items:center; text-align:left; padding:10px; gap:10px;
+  background:#fffefa; border:1px solid var(--line); border-radius:8px;
+}
+.pair:hover {border-color:#728267}
+.pair[aria-pressed=true] {background:#eef1e7; border-color:#324d3d; box-shadow:inset 0 0 0 1px #324d3d}
+button, .btn, .swatch-edit, a {
+  touch-action:manipulation; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;
+}
+.checker .tool-inputs input[type=color] {width:38px; height:42px}
+#toast {pointer-events:none}
+@media (max-width:1130px) {
+  .pair {gap:7px; padding:8px}
+  .pair-sample {width:36px; height:40px; font-size:21px}
+  .checker .actions {margin-left:0}
+}
+@media (max-width:990px) {
+  .check-summary {grid-template-columns:1fr; gap:14px}
+  .contrast-result {display:flex; gap:24px; flex-wrap:wrap}
+  .contrast-result table {flex:1; min-width:min(250px,100%)}
+  .pair-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contrast-strip {display:grid; grid-template-columns:auto 1fr auto; gap:8px 12px}
+  .pass-count {grid-column:1/-1; grid-row:2; margin-left:0}
+}
+@media (max-width:760px), (pointer:coarse) {
+  input, select, .field, .toolbar select {font-size:16px}
+  .color-text {width:118px}
+  .nav, .btn {min-height:42px}
+  .swatch .lock, .swatch-edit {width:34px; height:34px}
+  .swatch .rgb-copy {min-height:28px; opacity:1; margin-top:2px}
+  .swatch .color-copy {min-height:30px}
+}
+@media (max-width:600px) {
+  .swatches {flex-direction:column}
+  .swatch {padding:10px 12px; flex:auto}
+  .swatch .lock {top:50%; transform:translateY(-50%); right:10px; width:40px; height:40px}
+  .swatch-values {display:flex; gap:10px; align-items:center; width:calc(100% - 44px)}
+  .swatch-value-row {gap:9px; flex-wrap:nowrap; flex-direction:row-reverse}
+  .swatch strong {font-size:14px; font-weight:700}
+  .swatch .color-copy, .swatch .rgb-copy, .swatch-edit {min-height:40px}
+  .swatch-edit {width:40px}
+  .swatch .rgb-copy {font-size:11px; margin:0}
+  .palette-foot {font-size:10px; line-height:1.5; gap:12px}
+  .toolbar {display:grid; grid-template-columns:42px 42px 1fr}
+  .toolbar label:first-child {grid-column:1/3}
+  .toolbar label:nth-child(2) {min-width:0}
+  .toolbar select {min-width:0; width:0; max-width:none; flex:1}
+  #generate {padding-inline:6px}
+  .checker {padding:14px}
+  .checker .tool-inputs {margin-bottom:14px}
+  .checker .tool-inputs label {display:grid; grid-template-columns:1fr auto 119px; width:100%; gap:6px}
+  .checker .actions {width:100%}
+  .checker .actions .btn {flex:1}
+  .checker .section-head span {display:none}
+  .contrast-result {display:block}
+  .contrast-preview {padding:17px}
+  .contrast-preview p {font-size:14px}
+  .pair-grid {gap:7px}
+  .pair strong {font-size:13px}
+  .pair small {font-size:10px}
+  .contrast-strip {margin:0 12px; gap:9px}
+  .contrast-strip strong {font-size:13px}
+  #compare-pairs {padding:8px}
+  .pass-count {font-size:11px}
+  .library-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .library-color {min-width:0; overflow-wrap:anywhere}
+  .saved-info strong {overflow-wrap:anywhere}
+}
+@media (max-width:400px) {
+  .contrast-strip {grid-template-columns:auto 1fr}
+  #compare-pairs {grid-column:1/-1}
+  .pair {padding:7px 5px; gap:6px}
+  .pair-sample {width:33px; height:38px}
+  .checker .tool-inputs label {font-size:12px}
+  .title-row .actions {gap:6px}
+  .title-row .btn {padding:8px}
+  .toolbar label {font-size:11px}
+  .toolbar label:nth-child(2) {flex-direction:column; align-items:stretch}
+  .toolbar label:first-child {flex-direction:column}
+  .toolbar label:nth-child(2) select {flex:auto; width:100%; min-height:40px}
+  .toolbar #seed {width:100%; height:40px}
+  .toolbar select {padding-left:2px; padding-right:0}
+  .toolbar {gap:8px}
+}

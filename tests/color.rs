@@ -43,6 +43,33 @@ fn contrast_is_symmetric_and_has_known_endpoints() {
 }
 
 #[test]
+fn pairs_rank_each_slot_once_and_keep_the_palette_intact() {
+    check(
+        "(() => {
+        const swatches = Object.freeze(['#FFFFFF', '#777777', '#000000', '#AB0011', '#888888']);
+        const pairs = colors.palettePairs(swatches);
+        return pairs.length === 10 && pairs[0].text === 2 && pairs[0].background === 0
+          && pairs[0].ratio === 21
+          && pairs.every(({text, background, ratio}, i) => text !== background
+             && ratio === contrast(swatches[text], swatches[background])
+             && (!i || ratio <= pairs[i-1].ratio))
+          && new Set(pairs.map(p => [p.text,p.background].sort().join('-'))).size === 10;
+    })()",
+    );
+    check("colors.palettePairs(Array(5).fill('#AABBCC')).filter(p => p.ratio === 1).length === 10");
+}
+
+#[test]
+fn labels_never_round_failures_up_and_swatch_ink_keeps_contrast() {
+    check("colors.ratioLabel(4.4999) === '4.49:1' && colors.ratioLabel(4.5) === '4.50:1'");
+    check("colors.ratioLabel(6.9999) === '6.99:1' && colors.ratioLabel(3) === '3.00:1'");
+    check(
+        "Array.from({length:256}, (_,v) => colors.hex([v,v,v]))
+        .every(bg => contrast(bg, colors.ink(bg)) >= 4.5)",
+    );
+}
+
+#[test]
 fn blends_normal_multiply_and_screen() {
     check("blend('#000000', '#FFFFFF', .5, 'normal') === '#808080'");
     check("blend('#FF0000', '#00FF00', 1, 'multiply') === '#000000'");
